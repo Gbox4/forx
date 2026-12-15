@@ -164,11 +164,11 @@ def main():
     if opts["no_format"]:
         print(price)
     else:
-        formatted_price = "{:,.2f}".format(price)
-        if price < 1:
-            formatted_price = f"{price:.10f}"
-            while formatted_price.endswith("0"):
-                formatted_price = formatted_price[:-1]
+        if to in FIAT_CURRENCIES:
+            precision = to_data["decimal_degits"]
+            formatted_price = f"{price:,.{precision}f}"
+        else:
+            formatted_price = str(price)
         print(to_data["sympol"] + formatted_price)
 
 
